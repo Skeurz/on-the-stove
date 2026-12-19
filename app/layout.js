@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import BackToTop from './components/BackToTop'
 import EnhanceButtons from './components/EnhanceButtons'
 import CookieBanner from './components/CookieBanner'
+import GoogleTag from './components/GoogleTag'
 
 const navLinks = [
   { label: 'Lunch', href: '/category/lunch' },
@@ -61,6 +62,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <GoogleTag />
         <style dangerouslySetInnerHTML={{ __html: `
           @keyframes sparkle-sweep {
             0% { background-position: -200% 0; }

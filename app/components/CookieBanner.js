@@ -1,25 +1,21 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useSyncExternalStore } from 'react'
+import Link from 'next/link'
+import { getCookieConsent, getServerCookieConsent, setCookieConsent, subscribeToCookieConsent } from './cookie-consent'
 
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    if (!localStorage.getItem('cookie-consent')) setVisible(true)
-  }, [])
+  const consent = useSyncExternalStore(subscribeToCookieConsent, getCookieConsent, getServerCookieConsent)
 
   const accept = () => {
-    localStorage.setItem('cookie-consent', 'accepted')
-    setVisible(false)
+    setCookieConsent('accepted')
   }
 
   const decline = () => {
-    localStorage.setItem('cookie-consent', 'declined')
-    setVisible(false)
+    setCookieConsent('declined')
   }
 
-  if (!visible) return null
+  if (consent) return null
 
   return (
     <div style={{
@@ -50,8 +46,8 @@ export default function CookieBanner() {
         flex: 1,
         minWidth: '200px',
       }}>
-        🍪 We use cookies to improve your experience. See our{' '}
-        <a href="/privacy-policy" style={{ color: 'var(--orange-light)', textDecoration: 'underline' }}>Privacy Policy</a>.
+        🍪 We use analytics cookies to understand how visitors use the site. See our{' '}
+        <Link href="/privacy-policy" style={{ color: 'var(--orange-light)', textDecoration: 'underline' }}>Privacy Policy</Link>.
       </p>
       <div style={{ display: 'flex', gap: '0.6rem', flexShrink: 0 }}>
         <button onClick={decline} style={{
