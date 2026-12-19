@@ -43,6 +43,22 @@ attribute, with no checkout or sign-up. Files in `public/downloads/` are public;
 only add the PDFs intended for visitors. Commit the PDF and listing update
 together so they deploy together.
 
+## Google tag
+
+The site uses Google tag `G-JZX1JYEXZY` through `app/components/GoogleTag.js`.
+It loads once, after the visitor accepts analytics cookies in the existing
+cookie banner. A declined or missing choice does not load the Google script.
+The choice is remembered in `localStorage` and shared between open tabs.
+
+This follows the current Google tag installation snippet (`gtm.js` and the
+`gtag('js', ...)` initialization). Destinations and measurement settings,
+including page views on browser history changes, are managed in Google’s tag
+and Analytics interfaces. No additional manual page-view events are sent.
+
+After deployment, use Google Tag Assistant or Analytics Realtime to verify
+events arrive for consenting visitors; this requires access to the Google
+property. Local checks do not confirm receipt in that property.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
