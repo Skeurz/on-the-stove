@@ -925,7 +925,7 @@ export default async function RecipePage({ params }) {
               marginBottom: '1rem',
               lineHeight: 1.6,
             }}>
-              Get new recipes from Adelaide every week — free, no spam.
+              Find more recipes and kitchen inspiration here on the site.
             </p>
             <NewsletterSignup source="recipe-page" compact />
           </div>
