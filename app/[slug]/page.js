@@ -3,6 +3,7 @@ import { client } from '@/sanity/lib/client'
 import { getRecipeBySlug, getAuthor } from '@/sanity/lib/queries'
 import { urlFor } from '@/sanity/lib/image'
 import Image from 'next/image'
+import SanityRecipeImage from '@/app/components/SanityRecipeImage'
 import Link from 'next/link'
 import { PortableText } from 'next-sanity'
 import RecipeRatingPanel from '@/app/components/RecipeRatingPanel'
@@ -276,8 +277,9 @@ export default async function RecipePage({ params }) {
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
             border: '1px solid var(--gray)',
           }}>
-            <Image
+            <SanityRecipeImage
               src={urlFor(recipe.mainImage).width(1200).height(675).url()}
+              sizes="(min-width: 1240px) 1200px, 100vw"
               alt={recipe.title}
               fill
               style={{ objectFit: 'cover' }}
@@ -491,8 +493,9 @@ export default async function RecipePage({ params }) {
                 {recipe.preparationImages.filter(item => item.image).map((item, i) => (
   <div key={item._key || i} style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--gray)' }}>
     <div style={{ position: 'relative', aspectRatio: '4/3' }}>
-      <Image
+      <SanityRecipeImage
         src={urlFor(item.image).width(400).height(300).url()}
+        sizes="(min-width: 768px) 220px, (min-width: 480px) 50vw, 100vw"
                         alt={item.caption || `Step ${item.stepNumber || i + 1}`}
                         fill
                         style={{ objectFit: 'cover' }}
@@ -755,8 +758,9 @@ export default async function RecipePage({ params }) {
               marginBottom: '2rem',
               boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
             }}>
-              <Image
+              <SanityRecipeImage
                 src={urlFor(recipe.secondaryImage).width(900).height(506).url()}
+                sizes="(min-width: 1240px) 540px, (min-width: 1101px) 46vw, (min-width: 769px) 66vw, 100vw"
                 alt={`${recipe.title} - photo`}
                 fill
                 style={{ objectFit: 'cover' }}
@@ -948,8 +952,9 @@ export default async function RecipePage({ params }) {
                 border: '1px solid var(--gray)',
                 background: 'var(--cream-light)',
               }}>
-                <Image
+                <SanityRecipeImage
                   src={urlFor(recipe.mainImage).width(600).height(600).url()}
+                  sizes="(max-width: 768px) 100vw, 320px"
                   alt={recipe.title}
                   fill
                   style={{ objectFit: 'cover' }}
