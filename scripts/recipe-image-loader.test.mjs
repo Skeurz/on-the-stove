@@ -8,6 +8,8 @@ for (const [originalWidth, originalHeight, width, height] of [
   [1200, 675, 640, 360],
   [900, 506, 640, 360],
   [400, 300, 384, 288],
+  [400, 200, 640, 320],
+  [400, 200, 828, 414],
   [600, 600, 256, 256],
 ]) {
   test(`keeps crop and resizes ${originalWidth}×${originalHeight} to ${width}×${height}`, () => {
