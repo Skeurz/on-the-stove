@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import SanityRecipeImage from './SanityRecipeImage'
 import { CakeSlice, ChefHat, Clock, Coffee, Flame, Pizza, Salad, Sandwich, Star, Utensils } from 'lucide-react'
 
 const categoryIcon = {
@@ -70,7 +71,11 @@ function RatingStars({ total, count }) {
 }
 
 
-export default function RecipeCard({ recipe, imageUrl }) {
+export default function RecipeCard({ recipe, imageUrl, directSanityImage = false }) {
+  const CardImage = directSanityImage ? SanityRecipeImage : Image
+  const sizes = directSanityImage
+    ? '(max-width: 900px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 400px), 420px'
+    : undefined
   return (
     <Link href={`/${recipe.slug.current}`}>
       <div
@@ -102,8 +107,9 @@ export default function RecipeCard({ recipe, imageUrl }) {
           flexShrink: 0,
         }}>
           {imageUrl ? (
-            <Image
+            <CardImage
               src={imageUrl}
+              sizes={sizes}
               alt={recipe.title}
               fill
               style={{ objectFit: 'cover', transition: 'transform 0.4s ease' }}
