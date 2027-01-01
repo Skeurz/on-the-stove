@@ -235,6 +235,7 @@ export default async function Home({ searchParams }) {
                 <RecipeCard
                   key={recipe._id}
                   recipe={recipe}
+                  directSanityImage
                   imageUrl={recipe.mainImage ? urlFor(recipe.mainImage).width(400).height(200).url() : null}
                 />
               ))}
